@@ -1,0 +1,16 @@
+{
+  "name": "appbasica",
+  "version": "1.0.0",
+  "description": "Agenda de Contactos PWA",
+  "main": "index.js",
+  "scripts": {
+    "build-sw": "node build-sw.js",
+    "start": "npx http-server -c-1 -p 8080"
+  },
+  "keywords": [],
+  "author": "Tu Nombre",
+  "license": "ISC",
+  "devDependencies": {
+    "workbox-build": "^7.3.0"
+  }
+}

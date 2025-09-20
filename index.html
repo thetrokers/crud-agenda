@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agenda de Contactos — PWA</title>
+
+  <link rel="manifest" href="/manifest.json">
+
+  <meta name="theme-color" content="#2a9d8f" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <h1>Agenda de Contactos</h1>
+      <button id="btnAdd" class="btn-add" aria-label="Añadir">Añadir</button>
+    </header>
+
+    <div class="search-bar">
+      <input id="search" type="search" placeholder="Buscar" aria-label="Buscar contactos" />
+    </div>
+
+    <table class="contacts-table" aria-label="Lista de contactos">
+      <thead>
+        <tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr>
+      </thead>
+      <tbody id="contactsList"></tbody>
+    </table>
+
+    <form id="contactForm" class="contact-form hidden" aria-hidden="true">
+      <h2 id="formTitle">Nuevo contacto</h2>
+      <input id="name" name="name" placeholder="Nombre completo" required minlength="3" />
+      <input id="phone" name="phone" placeholder="555-1234" pattern="[0-9\-\s\+]+" required />
+      <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required />
+      <div class="form-actions">
+        <button id="saveBtn" type="submit">Guardar</button>
+        <button id="cancelBtn" type="button">Cancelar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then(reg => {
+          console.log(" Service Worker registrado con éxito", reg);
+        })
+        .catch(err => {
+          console.log(" Error al registrar el Service Worker", err);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

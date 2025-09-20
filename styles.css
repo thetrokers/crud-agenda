@@ -1,0 +1,60 @@
+:root{
+  --bg:#f8f8f8;
+  --card:#ffffff;
+  --accent:#2a9d8f;
+  --muted:#777;
+  --radius:12px;
+  --gap:14px;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:24px; background:var(--bg); color:#111;
+  display:flex; justify-content:center;
+  min-height:100vh;
+}
+.card{
+  width:100%; max-width:860px; background:var(--card);
+  border-radius:var(--radius); box-shadow:0 6px 18px rgba(10,10,10,0.08);
+  padding:18px;
+}
+.card-header{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.card-header h1{margin:0; font-size:1.6rem}
+.btn-add{
+  background:#fff; border:2px solid var(--accent); color:var(--accent);
+  padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600;
+}
+.search-bar{margin:16px 0}
+.search-bar input{
+  width:100%; padding:12px 14px; border-radius:10px; border:2px solid #ddd;
+  font-size:1rem;
+}
+.contacts-table{width:100%; border-collapse:collapse; margin-top:8px}
+.contacts-table thead th{
+  text-align:left; padding:12px; border-bottom:2px solid #eee; font-weight:700;
+}
+.contacts-table tbody td{
+  padding:14px 12px; border-bottom:1px solid #f0f0f0; vertical-align:middle;
+}
+.contacts-table .empty{ text-align:center; color:var(--muted); padding:20px }
+.contact-form{
+  margin-top:16px; display:grid; gap:10px; padding:12px; border-radius:8px;
+  background:linear-gradient(180deg, rgba(42,157,143,0.03), rgba(42,157,143,0.01));
+}
+.contact-form input{padding:10px; border-radius:8px; border:1px solid #ddd; font-size:1rem}
+.form-actions{display:flex; gap:8px}
+.form-actions button{
+  padding:10px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600;
+}
+#saveBtn{background:var(--accent); color:#fff}
+#cancelBtn{background:#fff; border:1px solid #ccc}
+.hidden{display:none}
+
+/* small responsive */
+@media (max-width:560px){
+  .card{padding:12px}
+  .contacts-table thead{display:none}
+  .contacts-table tbody td{display:block}
+  .contacts-table tbody td + td{border-top:0}
+  .contacts-table tbody tr{margin-bottom:10px; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.02)}
+}
